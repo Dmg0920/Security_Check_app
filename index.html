@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="保全確認">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>保全確認</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="shift-screen" class="screen">
+      <div class="top-title">
+        <p class="eyebrow">Security Check</p>
+        <h1>保全確認</h1>
+        <p class="lead">選班別後直接看現在該做什麼。</p>
+      </div>
+
+      <div id="shift-options" class="shift-options" aria-label="選擇班別"></div>
+
+      <p class="notice">
+        通知只在 App 開啟時檢查提醒。關閉 App 後要準時背景通知，需後端 Web Push 版本。
+      </p>
+    </section>
+
+    <section id="app-screen" class="screen hidden">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">今日班別</p>
+          <h1 id="shift-title">早班</h1>
+          <p id="shift-range" class="lead">06:30 - 14:55</p>
+        </div>
+        <div class="header-actions">
+          <button id="switch-shift" class="icon-button" type="button">換班</button>
+          <button id="reset-state" class="danger-button" type="button">重置</button>
+        </div>
+      </header>
+
+      <div id="notification-copy" class="notice compact"></div>
+
+      <section class="focus-grid" aria-label="目前任務">
+        <article class="panel now-panel">
+          <p class="section-label">現在該做</p>
+          <div id="current-task"></div>
+        </article>
+
+        <article class="panel next-panel">
+          <p class="section-label">下一項</p>
+          <div id="next-task"></div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="section-label">完整時間軸</p>
+            <h2>當班任務</h2>
+          </div>
+          <p id="completion-count" class="completion-count"></p>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="panel reminders-panel">
+        <p class="section-label">共用提醒</p>
+        <div id="common-reminders" class="reminders"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <p class="section-label">條件任務</p>
+      <h2 id="modal-title"></h2>
+      <p id="modal-question" class="modal-question"></p>
+      <div class="modal-actions">
+        <button id="modal-yes" class="primary-button" type="button">是</button>
+        <button id="modal-no" class="secondary-button" type="button">否</button>
+      </div>
+      <button id="modal-close" class="plain-button" type="button">稍後處理</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
